@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://www.netbeans.org/ns/project/1">
+    <type>org.netbeans.modules.java.j2seproject</type>
+    <configuration>
+        <data xmlns="http://www.netbeans.org/ns/j2se-project/3">
+            <name>JCalendarModern-NetBeans</name>
+            <source-roots>
+                <root id="src.core.dir" name="Core Sources"/>
+                <root id="src.locales.dir" name="Locales Sources"/>
+                <root id="src.locales.res.dir" name="Locales Resources"/>
+                <root id="src.themes.dir" name="Themes Sources"/>
+                <root id="src.swing.dir" name="Swing Sources"/>
+                <root id="src.swing.res.dir" name="Swing Resources"/>
+                <root id="src.datetime.dir" name="DateTime Sources"/>
+                <root id="src.datetime.res.dir" name="DateTime Resources"/>
+                <root id="src.demo.dir" name="Demo Sources"/>
+            </source-roots>
+            <test-roots>
+                <root id="test.src.dir" name="JUnit 5 Tests"/>
+            </test-roots>
+        </data>
+    </configuration>
+</project>

@@ -1,0 +1,41 @@
+Manifest-Version: 1.0
+Implementation-Title: JCalendar Modern
+Implementation-Version: 2.0.0
+Main-Class: com.toedter.calendar.demo.JCalendarModernDemo
+Automatic-Module-Name: com.toedter.calendar.modern
+
+Name: com/toedter/calendar/JCalendar.class
+Java-Bean: True
+
+Name: com/toedter/calendar/JDateChooser.class
+Java-Bean: True
+
+Name: com/toedter/calendar/JDayChooser.class
+Java-Bean: True
+
+Name: com/toedter/calendar/JMonthChooser.class
+Java-Bean: True
+
+Name: com/toedter/calendar/JYearChooser.class
+Java-Bean: True
+
+Name: com/toedter/components/JSpinField.class
+Java-Bean: True
+
+Name: com/toedter/components/JLocaleChooser.class
+Java-Bean: True
+
+Name: com/toedter/calendar/modern/JDateTimePicker.class
+Java-Bean: True
+
+Name: com/toedter/calendar/modern/JTimePicker.class
+Java-Bean: True
+
+Name: com/toedter/calendar/modern/JDateRangePicker.class
+Java-Bean: True
+
+Name: com/toedter/calendar/JTextFieldDateEditor.class
+Java-Bean: True
+
+Name: com/toedter/calendar/JSpinnerDateEditor.class
+Java-Bean: True

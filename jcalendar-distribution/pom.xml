@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.toedter.calendar</groupId>
+        <artifactId>jcalendar-modern-parent</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>jcalendar-distribution</artifactId>
+    <packaging>jar</packaging>
+    <name>JCalendar Modern - Unified All-in-One Distribution</name>
+    <description>Single self-contained Swing library JAR (jcalendar-modern-all-2.0.0.jar) bundling all production modules, BeanInfo classes, transparent 16x16/32x32 PNG icons, UTF-8 locales, and Java-Bean manifest metadata for NetBeans GUI Builder, Eclipse WindowBuilder, OpenSwing, and SGJ/Shofet.</description>
+
+    <properties>
+        <automatic.module.name>com.toedter.calendar.modern</automatic.module.name>
+        <dist.final.name>jcalendar-modern-all-${project.version}</dist.final.name>
+    </properties>
+
+    <dependencies>
+        <!-- Production modules ONLY (jcalendar-demo and jcalendar-tests are intentionally excluded) -->
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-locales</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-themes</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-swing</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-datetime</artifactId>
+        </dependency>
+
+        <!-- Test-only dependency for UnifiedJarIntegrityIT (never shaded into final JAR) -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${dist.final.name}</finalName>
+
+        <plugins>
+            <!-- Standard library manifest (no Main-Class; library JAR for IDE Palettes & Swing apps) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <Automatic-Module-Name>${automatic.module.name}</Automatic-Module-Name>
+                            <Implementation-Title>JCalendar Modern All-in-One</Implementation-Title>
+                            <Implementation-Version>${project.version}</Implementation-Version>
+                            <Implementation-Vendor>Kai Toedter / JCalendar Modern</Implementation-Vendor>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <!-- Shade all production modules & non-optional runtime deps into jcalendar-modern-all-2.0.0.jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>shade-unified-distribution</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <finalName>${dist.final.name}</finalName>
+                            <shadedArtifactAttached>false</shadedArtifactAttached>
+                            <createDependencyReducedPom>true</createDependencyReducedPom>
+                            <!-- Preserve all classes, BeanInfo metadata, and reflective APIs (no minimization or relocation) -->
+                            <minimizeJar>false</minimizeJar>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                        <exclude>module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                                <!-- Preserve LGPL v2.1 LICENSE.txt (root + META-INF/LICENSE.txt) and append NOTICE.txt without ApacheLicenseResourceTransformer stripping them -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/NOTICE.txt</resource>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <manifestEntries>
+                                        <Automatic-Module-Name>${automatic.module.name}</Automatic-Module-Name>
+                                        <Implementation-Title>JCalendar Modern All-in-One</Implementation-Title>
+                                        <Implementation-Version>${project.version}</Implementation-Version>
+                                        <Implementation-Vendor>Kai Toedter / JCalendar Modern</Implementation-Vendor>
+                                    </manifestEntries>
+                                </transformer>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Inject per-entry Java-Bean: True manifest sections for NetBeans GUI Builder & Eclipse WindowBuilder -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>inject-javabean-manifest-sections</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <jar destfile="${project.build.directory}/${dist.final.name}.jar" update="true">
+                                    <manifest>
+                                        <attribute name="Automatic-Module-Name" value="${automatic.module.name}"/>
+                                        <attribute name="Implementation-Title" value="JCalendar Modern All-in-One"/>
+                                        <attribute name="Implementation-Version" value="${project.version}"/>
+                                        <attribute name="Implementation-Vendor" value="Kai Toedter / JCalendar Modern"/>
+                                        <section name="com/toedter/calendar/JCalendar.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/JDayChooser.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/JMonthChooser.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/JYearChooser.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/JDateChooser.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/JTextFieldDateEditor.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/JSpinnerDateEditor.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/components/JSpinField.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/components/JLocaleChooser.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/modern/JTimePicker.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/modern/JDateTimePicker.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                        <section name="com/toedter/calendar/modern/JDateRangePicker.class">
+                                            <attribute name="Java-Bean" value="True"/>
+                                        </section>
+                                    </manifest>
+                                </jar>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Post-package integration test validating jcalendar-modern-all-2.0.0.jar in isolation -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>3.5.2</version>
+                <configuration>
+                    <argLine>-Djava.awt.headless=true</argLine>
+                    <systemPropertyVariables>
+                        <jcalendar.dist.jar>${project.build.directory}/${dist.final.name}.jar</jcalendar.dist.jar>
+                    </systemPropertyVariables>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Optional: bundle FlatLaf directly inside jcalendar-modern-all-2.0.0.jar for standalone apps -->
+        <profile>
+            <id>with-flatlaf</id>
+            <dependencies>
+                <dependency>
+                    <groupId>com.formdev</groupId>
+                    <artifactId>flatlaf</artifactId>
+                    <optional>false</optional>
+                </dependency>
+            </dependencies>
+        </profile>
+
+        <!-- Optional: generate companion jcalendar-modern-all-2.0.0-sources.jar and -javadoc.jar -->
+        <profile>
+            <id>dist-docs</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-shade-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>shade-unified-distribution</id>
+                                <configuration>
+                                    <createSourcesJar>true</createSourcesJar>
+                                    <shadeSourcesContent>true</shadeSourcesContent>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>attach-unified-javadoc</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                                <configuration>
+                                    <finalName>${dist.final.name}</finalName>
+                                    <includeDependencySources>true</includeDependencySources>
+                                    <dependencySourceIncludes>
+                                        <dependencySourceInclude>com.toedter.calendar:*</dependencySourceInclude>
+                                    </dependencySourceIncludes>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

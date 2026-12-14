@@ -1,0 +1,9 @@
+com/toedter/calendar/core/DateRange$QuickPreset.class
+com/toedter/calendar/core/HolidayProvider$BrazilHolidayProvider.class
+com/toedter/calendar/core/BusinessDayCalculator$SkippedHoliday.class
+com/toedter/calendar/core/BusinessDayCalculator.class
+com/toedter/calendar/core/DateRange.class
+com/toedter/calendar/core/JavaTimeConverters.class
+com/toedter/calendar/core/HolidayProvider.class
+com/toedter/calendar/core/BusinessDayCalculator$DeadlineResult.class
+com/toedter/calendar/core/HolidayProvider$CalendarEvent.class

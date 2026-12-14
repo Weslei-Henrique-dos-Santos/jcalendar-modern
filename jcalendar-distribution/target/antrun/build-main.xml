@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <jar destfile="/media/weslei-henrique/Projetos/Projetos/jcalendar-modern/jcalendar-distribution/target/jcalendar-modern-all-2.0.0.jar" update="true">
+      <manifest>
+        <attribute name="Automatic-Module-Name" value="com.toedter.calendar.modern" />
+        <attribute name="Implementation-Title" value="JCalendar Modern All-in-One" />
+        <attribute name="Implementation-Version" value="2.0.0" />
+        <attribute name="Implementation-Vendor" value="Kai Toedter / JCalendar Modern" />
+        <section name="com/toedter/calendar/JCalendar.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/JDayChooser.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/JMonthChooser.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/JYearChooser.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/JDateChooser.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/JTextFieldDateEditor.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/JSpinnerDateEditor.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/components/JSpinField.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/components/JLocaleChooser.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/modern/JTimePicker.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/modern/JDateTimePicker.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+        <section name="com/toedter/calendar/modern/JDateRangePicker.class">
+          <attribute name="Java-Bean" value="True" />
+        </section>
+      </manifest>
+    </jar>
+  </target>
+</project>

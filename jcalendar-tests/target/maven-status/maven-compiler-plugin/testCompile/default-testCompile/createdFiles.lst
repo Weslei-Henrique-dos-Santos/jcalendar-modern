@@ -1,0 +1,8 @@
+com/toedter/calendar/SwingAndPickersValidationTest.class
+com/toedter/calendar/GuiBuilderBeanInfoTest$BeanSpec.class
+com/toedter/calendar/BusinessDayCalculatorTest.class
+com/toedter/calendar/JCalendarModernTestSuite.class
+com/toedter/calendar/JavaTimeConvertersTest.class
+com/toedter/calendar/OpenSwingCompatibilityTest.class
+com/toedter/calendar/GuiBuilderBeanInfoTest.class
+com/toedter/calendar/OpenSwingCompatibilityTest$LegacyOpenSwingStyleEditor.class

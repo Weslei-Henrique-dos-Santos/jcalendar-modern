@@ -1,0 +1,57 @@
+name: JCalendar Modern Java 21 CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build, test, verify isolated unified JAR, and install with Maven
+        run: mvn -B clean install
+
+      - name: Verify JCalendar 1.4 & OpenSwing binary signatures in unified JAR with javap
+        run: |
+          DIST_JAR="jcalendar-distribution/target/jcalendar-modern-all-2.0.0.jar"
+          javap -cp "$DIST_JAR" -s com.toedter.calendar.JDateChooser > /tmp/jdatechooser.javap
+          cat /tmp/jdatechooser.javap
+          grep -q "(Lcom/toedter/calendar/IDateEditor;)V" /tmp/jdatechooser.javap
+          grep -q "(Ljava/util/Date;Ljava/lang/String;)V" /tmp/jdatechooser.javap
+          grep -q "(Ljava/util/Date;Ljava/lang/String;Lcom/toedter/calendar/IDateEditor;)V" /tmp/jdatechooser.javap
+          grep -q "(Ljavax/swing/ImageIcon;)V" /tmp/jdatechooser.javap
+
+      - name: Verify unified JAR integrity (classes, 12 BeanInfo, 24 PNGs, 7 locales, 0 demo/tests, no Main-Class)
+        run: |
+          DIST_JAR="jcalendar-distribution/target/jcalendar-modern-all-2.0.0.jar"
+          jar tf "$DIST_JAR" > /tmp/dist-jar.list
+          ICON_COUNT=$(grep -c 'com/toedter/calendar/modern/icons/.*\.png$' /tmp/dist-jar.list)
+          BEANINFO_COUNT=$(grep -c 'BeanInfo\.class$' /tmp/dist-jar.list)
+          LOCALE_COUNT=$(grep -c 'com/toedter/calendar/i18n/.*\.properties$' /tmp/dist-jar.list)
+          DEMO_COUNT=$(grep -c 'com/toedter/calendar/demo/' /tmp/dist-jar.list || true)
+          TEST_COUNT=$(grep -c 'Test\.class$' /tmp/dist-jar.list || true)
+          SIG_COUNT=$(grep -cE 'META-INF/.*\.(SF|DSA|RSA)$' /tmp/dist-jar.list || true)
+          echo "PNG icons: $ICON_COUNT | BeanInfo: $BEANINFO_COUNT | Locales: $LOCALE_COUNT | Demo: $DEMO_COUNT | Tests: $TEST_COUNT | Sigs: $SIG_COUNT"
+          test "$ICON_COUNT" -eq 24
+          test "$BEANINFO_COUNT" -eq 12
+          test "$LOCALE_COUNT" -eq 7
+          test "$DEMO_COUNT" -eq 0
+          test "$TEST_COUNT" -eq 0
+          test "$SIG_COUNT" -eq 0
+          grep -qx "LICENSE.txt" /tmp/dist-jar.list
+          grep -qx "META-INF/LICENSE.txt" /tmp/dist-jar.list
+          grep -qx "META-INF/NOTICE.txt" /tmp/dist-jar.list
+          unzip -p "$DIST_JAR" META-INF/MANIFEST.MF | grep -c "Java-Bean: True" | grep -q "^12$"
+          ! unzip -p "$DIST_JAR" META-INF/MANIFEST.MF | grep -q "^Main-Class:"

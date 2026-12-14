@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="JCalendarModern-NetBeans" default="default" basedir=".">
+    <description>Builds, packages, and runs JCalendar Modern 2.0 in Apache NetBeans (Java 21).</description>
+    <property file="nbproject/project.properties"/>
+
+    <!-- When opened in Apache NetBeans, NetBeans automatically generates nbproject/build-impl.xml -->
+    <import file="nbproject/build-impl.xml" optional="true"/>
+
+    <target name="standalone-clean" description="Clean standalone Ant build output">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="standalone-compile" description="Compile all JCalendar Modern modules with Java 21">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac destdir="${build.classes.dir}" release="21" encoding="UTF-8" includeantruntime="false" debug="true">
+            <src path="${src.core.dir}"/>
+            <src path="${src.locales.dir}"/>
+            <src path="${src.themes.dir}"/>
+            <src path="${src.swing.dir}"/>
+            <src path="${src.datetime.dir}"/>
+            <src path="${src.demo.dir}"/>
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.locales.res.dir}"/>
+            <fileset dir="${src.swing.res.dir}"/>
+            <fileset dir="${src.datetime.res.dir}"/>
+        </copy>
+    </target>
+
+    <target name="standalone-jar" depends="standalone-compile" description="Package JCalendarModern.jar for NetBeans Palette">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}" manifest="${manifest.file}"/>
+    </target>
+
+    <target name="standalone-run" depends="standalone-jar" description="Run JCalendarModernDemo">
+        <java jar="${dist.jar}" fork="true"/>
+    </target>
+</project>

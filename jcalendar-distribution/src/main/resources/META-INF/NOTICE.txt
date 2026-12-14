@@ -1,0 +1,6 @@
+JCalendar Modern 2.0.0
+Copyright (C) 1999 - 2011 Kai Toedter (Original JCalendar)
+Modernized for Java 21, java.time, NetBeans GUI Builder, Eclipse WindowBuilder, and OpenSwing compatibility.
+
+Licensed under the GNU Lesser General Public License, Version 2.1 (LGPL v2.1).
+See LICENSE.txt and META-INF/LICENSE.txt for full license terms.

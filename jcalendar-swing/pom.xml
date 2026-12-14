@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.toedter.calendar</groupId>
+        <artifactId>jcalendar-modern-parent</artifactId>
+        <version>2.0.0</version>
+    </parent>
+
+    <artifactId>jcalendar-swing</artifactId>
+    <name>JCalendar Modern - Swing Components</name>
+    <description>Backward-compatible com.toedter.calendar and com.toedter.components Swing JavaBeans modernized for Java 21.</description>
+
+    <properties>
+        <automatic.module.name>com.toedter.calendar.swing</automatic.module.name>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-locales</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.toedter.calendar</groupId>
+            <artifactId>jcalendar-themes</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifestSections>
+                            <manifestSection>
+                                <name>com/toedter/calendar/JCalendar.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/calendar/JDateChooser.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/calendar/JDayChooser.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/calendar/JMonthChooser.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/calendar/JYearChooser.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/components/JSpinField.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/components/JLocaleChooser.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/calendar/JTextFieldDateEditor.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                            <manifestSection>
+                                <name>com/toedter/calendar/JSpinnerDateEditor.class</name>
+                                <manifestEntries>
+                                    <Java-Bean>True</Java-Bean>
+                                </manifestEntries>
+                            </manifestSection>
+                        </manifestSections>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
